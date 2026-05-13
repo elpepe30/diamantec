@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samsung Store | Tienda Online</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Estilos específicos para la tienda Samsung */
+        .samsung-container {
+            max-width: 1400px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .samsung-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .samsung-header h1 {
+            font-size: 3em;
+            color: var(--color-primario);
+            margin-bottom: 10px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #0f172a, #0ea5e9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .samsung-header p {
+            font-size: 1.2em;
+            color: var(--color-texto-claro);
+            margin-bottom: 30px;
+        }
+
+        /* Filtros de categorías */
+        .filtros {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .filtro-btn {
+            padding: 12px 30px;
+            border: 2px solid var(--color-secundario);
+            background: white;
+            color: var(--color-secundario);
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transicion);
+            font-size: 0.95em;
+        }
+
+        .filtro-btn:hover,
+        .filtro-btn.activo {
+            background: var(--color-secundario);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(14, 165, 233, 0.3);
+        }
+
+        /* Grid de productos */
+        .productos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 35px;
+            margin-bottom: 60px;
+        }
+
+        .producto-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: var(--transicion);
+            position: relative;
+            border: 1px solid var(--color-borde);
+        }
+
+        .producto-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(14, 165, 233, 0.25);
+            border-color: var(--color-secundario);
+        }
+
+        .producto-imagen {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            background: linear-gradient(135deg, #f0f9ff, #f8fafc);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .producto-card:hover .producto-imagen {
+            transform: scale(1.05);
+        }
+
+        .badge-descuento {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, #ec4899, #f43f5e);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.85em;
+            z-index: 10;
+        }
+
+        .producto-info {
+            padding: 20px;
+        }
+
+        .producto-categoria {
+            color: var(--color-secundario);
+            font-size: 0.85em;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .producto-nombre {
+            font-size: 1.2em;
+            color: var(--color-primario);
+            margin-bottom: 10px;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .producto-descripcion {
+            color: var(--color-texto-claro);
+            font-size: 0.9em;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .producto-specs {
+            background: #f8fafc;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.85em;
+            color: var(--color-texto-claro);
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .producto-precios {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .precio-actual {
+            font-size: 1.8em;
+            color: var(--color-primario);
+            font-weight: 900;
+        }
+
+        .precio-original {
+            color: var(--color-texto-claro);
+            text-decoration: line-through;
+            font-size: 1em;
+        }
+
+        .producto-rating {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .stars {
+            color: #fbbf24;
+            font-size: 0.9em;
+        }
+
+        .rating-text {
+            color: var(--color-texto-claro);
+            font-size: 0.85em;
+        }
+
+        .producto-botones {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-carrito {
+            flex: 1;
+            padding: 12px;
+            background: var(--color-secundario);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transicion);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 0.95em;
+        }
+
+        .btn-carrito:hover {
+            background: #0284c7;
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(14, 165, 233, 0.4);
+        }
+
+        .btn-favorito {
+            padding: 12px 15px;
+            background: #f0f9ff;
+            color: var(--color-secundario);
+            border: 2px solid var(--color-secundario);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transicion);
+            font-size: 1.1em;
+        }
+
+        .btn-favorito:hover {
+            background: var(--color-secundario);
+            color: white;
+        }
+
+        .btn-favorito.favorito {
+            background: var(--color-acento);
+            color: white;
+            border-color: var(--color-acento);
+        }
+
+        /* Sección de Ofertas Especiales */
+        .ofertas-banner {
+            background: linear-gradient(135deg, #0f172a 0%, #0ea5e9 100%);
+            border-radius: 20px;
+            padding: 50px;
+            margin-bottom: 60px;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ofertas-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: rgba(236, 72, 153, 0.1);
+            border-radius: 50%;
+        }
+
+        .ofertas-banner h2 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .ofertas-banner p {
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .ofertas-banner .btn-carrito {
+            background: white;
+            color: #0ea5e9;
+            margin: 20px auto;
+            width: fit-content;
+        }
+
+        .ofertas-banner .btn-carrito:hover {
+            background: #ec4899;
+            color: white;
+        }
+
+        /* Footer */
+        .tienda-footer {
+            background: var(--color-primario);
+            color: white;
+            padding: 40px;
+            border-radius: 16px;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .tienda-footer p {
+            margin-bottom: 15px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .samsung-header h1 {
+                font-size: 2em;
+            }
+
+            .productos-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 20px;
+            }
+
+            .ofertas-banner {
+                padding: 30px;
+            }
+
+            .ofertas-banner h2 {
+                font-size: 1.8em;
+            }
+
+            .filtros {
+                gap: 10px;
+            }
+
+            .filtro-btn {
+                padding: 10px 20px;
+                font-size: 0.85em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar con Links de Navegación -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="../index.html" style="display: flex; align-items: center; gap: 15px; text-decoration: none;">
+                    <img src="../imagenes/Imagen de WhatsApp 2025-11-20 a las 21.09.58_3331a9e5.jpg" alt="DIAMANTE CELL Logo" class="logo-img">
+                    <span class="logo-text">DIAMANTE CELL</span>
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="../index.html" class="nav-link">
+                        <span class="nav-text">Inicio</span>
+                        <span class="nav-line"></span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="marcas.html" class="nav-link">
+                        <span class="nav-text">Marcas</span>
+                        <span class="nav-line"></span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="samsung.html" class="nav-link active">
+                        <span class="nav-text">Samsung</span>
+                        <span class="nav-line"></span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="../IPHONE.HTML" class="nav-link">
+                        <span class="nav-text">iPhone</span>
+                        <span class="nav-line"></span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="../musica/contacto.html" class="nav-link">
+                        <span class="nav-text">Contacto</span>
+                        <span class="nav-line"></span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <div class="samsung-container">
+        <!-- Header -->
+        <div class="samsung-header">
+            <h1>🌟 Tienda Samsung</h1>
+            <p>Descubre la tecnología más avanzada con los mejores precios del mercado</p>
+        </div>
+
+        <!-- Filtros -->
+        <div class="filtros">
+            <button class="filtro-btn activo" onclick="filtrarProductos('todos')">Todos los Productos</button>
+            <button class="filtro-btn" onclick="filtrarProductos('smartphones')">Smartphones</button>
+            <button class="filtro-btn" onclick="filtrarProductos('tablets')">Tablets</button>
+            <button class="filtro-btn" onclick="filtrarProductos('accesorios')">Accesorios</button>
+            <button class="filtro-btn" onclick="filtrarProductos('ofertas')">⚡ Ofertas</button>
+        </div>
+
+        <!-- Banner de Ofertas -->
+        <div class="ofertas-banner">
+            <h2>🎉 MEGA DESCUENTOS</h2>
+            <p>Hasta 40% de descuento en productos seleccionados</p>
+            <button class="btn-carrito">
+                <i class="fas fa-fire"></i> Ver Ofertas
+            </button>
+        </div>
+
+        <!-- Grid de Productos -->
+        <div class="productos-grid" id="productosGrid">
+            <!-- Los productos se generarán con JavaScript -->
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="tienda-footer">
+        <p><strong>📦 Envío Gratis</strong> en pedidos mayores a $500</p>
+        <p><strong>💳 Pago Seguro</strong> con todas las tarjetas de crédito</p>
+        <p><strong>🔄 Garantía</strong> de cambio dentro de 30 días</p>
+        <p style="margin-top: 30px; font-size: 0.9em; opacity: 0.8;">© 2026 Samsung Store. Todos los derechos reservados.</p>
+    </div>
+
+    <script>
+        // Base de datos de productos
+        const productos = [
+            {
+                id: 1,
+                nombre: 'Samsung Galaxy S24 Ultra',
+                categoria: 'smartphones',
+                precio: 1299,
+                precioOriginal: 1799,
+                imagen: '../imagenes/download (13).jpg',
+                specs: '6.8" AMOLED | 256GB | Snapdragon 8 Gen 3',
+                rating: 5,
+                reviews: 342,
+                descuento: 28
+            },
+            {
+                id: 2,
+                nombre: 'Samsung Galaxy A52s',
+                categoria: 'smartphones',
+                precio: 449,
+                precioOriginal: 599,
+                imagen: '../imagenes/images (7).jpg',
+                specs: 'Pantalla Super AMOLED de 6.5 pulgadas a 120Hz, procesador Snapdragon 750G 5G y sistema de cuatro cámaras con OIS de 64MP. Cuenta con batería de 4500 mAh, carga rápida de 25W, certificación IP67 de resistencia al agua/polvo y almacenamiento ampliable',
+                rating: 4.5,
+                reviews: 128,
+                descuento: 25
+            },
+            {
+                id: 3,
+                nombre: 'Samsung Galaxy Tab S9',
+                categoria: 'tablets',
+                precio: 799,
+                precioOriginal: 999,
+                imagen: '../imagenes/download (17).jpg',
+                specs: 'Pantalla LCD de 8.7 pulgadas (1340 x 800), procesador MediaTek Helio G99, 4GB/8GB de RAM y 64GB/128GB de almacenamiento ampliable. Cuenta con batería de 5100 mAh, cámaras de 8MP trasera/2MP frontal, altavoces estéreo y Android 13',
+                rating: 4.8,
+                reviews: 95,
+                descuento: 20
+            },
+            {
+                id: 4,
+                nombre: 'Samsung Galaxy Watch6',
+                categoria: 'accesorios',
+                precio: 299,
+                precioOriginal: 399,
+                imagen: '../imagenes/download (18).jpg',
+                specs: 'pantalla Super AMOLED más grande con marcos reducidos, procesador Exynos W930 un 30% más rápido, y monitorización de salud mejorada (sueño, composición corporal, ritmo cardíaco)',
+                rating: 4.6,
+                reviews: 256,
+                descuento: 25
+            },
+            {
+                id: 5,
+                nombre: 'Samsung Galaxy Buds2 Pro',
+                categoria: 'accesorios',
+                precio: 179,
+                precioOriginal: 229,
+                imagen: '../imagenes/samsung.jpg',
+                specs: 'auriculares inalámbricos in-ear premium con cancelación activa de ruido (ANC) inteligente, audio Hi-Fi de 24 bits y un diseño 15% más compacto que su antecesor. Ofrecen hasta 5 horas de autonomía con ANC (18h totales con estuche), resistencia al agua IPX7 y Bluetooth 5.3',
+                rating: 4.7,
+                reviews: 512,
+                descuento: 22
+            },
+            {
+                id: 6,
+                nombre: 'Samsung Galaxy Z Fold5',
+                categoria: 'smartphones',
+                precio: 1799,
+                precioOriginal: 1999,
+                imagen: '../imagenes/samsung 20.jpg',
+                specs: 'dispositivo plegable premium con pantalla principal de 7.6" y exterior de 6.2", impulsado por el procesador Snapdragon 8 Gen 2, 12GB de RAM y una bisagra de doble riel mejorada. Ofrece cámara triple de 50MP, batería de 4,400mAh y alta capacidad de multitarea. ',
+                rating: 4.9,
+                reviews: 189,
+                descuento: 10
+            },
+            {
+                id: 7,
+                nombre: 'Samsung QN90C QLED TV',
+                categoria: 'ofertas',
+                precio: 2499,
+                precioOriginal: 3499,
+                imagen: '../imagenes/samsung tv.jpg',
+                specs: 'es un televisor de gama alta, ideal para juegos y cine, que destaca por su tecnología Mini LED para negros profundos, alto brillo y gran manejo de reflejos. Ofrece hasta 144 Hz (en modelos de 43"/50"), panel Neural Quantum 4K, HDR+ y sonido Dolby Atmos. ',
+                rating: 4.8,
+                reviews: 87,
+                descuento: 29
+            },
+            {
+                id: 8,
+                nombre: 'Samsung Galaxy M54',
+                categoria: 'smartphones',
+                precio: 299,
+                precioOriginal: 399,
+                imagen: '../imagenes/download (14).jpg',
+                specs: 'Samsung Galaxy M54 con pantalla de 6.5" AMOLED, procesador Snapdragon 8 Gen 2, 12GB de RAM y batería de 5000mAh. Cuenta con cámara triple de 50MP y sistema operativo Android 13.',
+                rating: 4.3,
+                reviews: 156,
+                descuento: 25
+            },
+            {
+                id: 9,
+                nombre: 'Samsung Galaxy flip 6',
+                categoria: 'tablets',
+                precio: 249,
+                precioOriginal: 349,
+                imagen: '../imagenes/download (15).jpg',
+                specs: 'Samsung Galaxy Flip 6 con pantalla de 6.7" y diseño plegable, con procesador Snapdragon 8 Gen 2, 12GB de RAM y batería de 4,500mAh. Ofrece cámara triple de 50MP y compatibilidad con Samsung DeX.',
+                rating: 4.2,
+                reviews: 78,
+                descuento: 29
+            },
+            {
+                id: 10,
+                nombre: 'Samsung Wireless Charger',
+                categoria: 'accesorios',
+                precio: 59,
+                precioOriginal: 99,
+                imagen: '../imagenes/download (19) samsung - copia.jpg',
+                specs: 'multi-device charging (Duo/Trio), built-in cooling fans to reduce heat, LED status indicators that can be dimmed, and universal Qi compatibility for phones and earbuds',
+                rating: 4.5,
+                reviews: 423,
+                descuento: 40
+            },
+            {
+                id: 11,
+                nombre: 'Samsung Galaxy a16',
+                categoria: 'ofertas',
+                precio: 899,
+                precioOriginal: 1199,
+                imagen: '../imagenes/download (19) h.jpg',
+                specs: 'pantalla Super AMOLED de 6.7 pulgadas FHD+ a 90 Hz, batería de 5,000 mAh con carga rápida de 25W y una cámara principal de 50 MP. Destaca por ofrecer hasta 6 años de actualizaciones de software, resistencia IP54, 4-8 GB de RAM y 128-256 GB de almacenamiento. ',
+                rating: 4.9,
+                reviews: 567,
+                descuento: 25
+            },
+            {
+                id: 12,
+                nombre: 'Samsung 65" OLED TV',
+                categoria: 'ofertas',
+                precio: 1799,
+                precioOriginal: 2799,
+                imagen: '../imagenes/samsung tv olet.jpg',
+                specs: 'tecnología Quantum Dot OLED, ofreciendo negros perfectos y colores vibrantes potenciados por IA con el procesador NQ4 AI Gen2. Ofrecen resolución 4K, 144Hz para gaming, tecnología antirreflejos (OLED Glare Free), HDR Pro, sistema Tizen OS y un diseño delgado',
+                rating: 4.8,
+                reviews: 143,
+                descuento: 36
+            }
+        ];
+
+        // Función para renderizar productos
+        function renderizarProductos(productosAMostrar = productos) {
+            const grid = document.getElementById('productosGrid');
+            grid.innerHTML = '';
+
+            productosAMostrar.forEach(producto => {
+                const card = document.createElement('div');
+                card.className = 'producto-card';
+                card.innerHTML = `
+                    <div style="position: relative;">
+                        <img src="${producto.imagen}" alt="${producto.nombre}" class="producto-imagen">
+                        ${producto.descuento ? `<span class="badge-descuento">-${producto.descuento}%</span>` : ''}
+                    </div>
+                    <div class="producto-info">
+                        <div class="producto-categoria">${producto.categoria}</div>
+                        <h3 class="producto-nombre">${producto.nombre}</h3>
+                        <p class="producto-descripcion">${producto.specs}</p>
+                        
+                        <div class="producto-rating">
+                            <span class="stars">${'⭐'.repeat(Math.floor(producto.rating))}</span>
+                            <span class="rating-text">${producto.rating} (${producto.reviews})</span>
+                        </div>
+
+                        <div class="producto-precios">
+                            <span class="precio-actual">$${producto.precio}</span>
+                            ${producto.precioOriginal ? `<span class="precio-original">$${producto.precioOriginal}</span>` : ''}
+                        </div>
+
+                        <div class="producto-botones">
+                            <button class="btn-carrito" onclick="agregarCarrito('${producto.nombre}', ${producto.precio})">
+                                <i class="fas fa-shopping-cart"></i> Comprar
+                            </button>
+                            <button class="btn-favorito" onclick="toggleFavorito(this)">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Función para filtrar productos
+        function filtrarProductos(categoria) {
+            // Actualizar botones activos
+            document.querySelectorAll('.filtro-btn').forEach(btn => {
+                btn.classList.remove('activo');
+            });
+            event.target.classList.add('activo');
+
+            // Filtrar y renderizar
+            if (categoria === 'todos') {
+                renderizarProductos(productos);
+            } else {
+                const filtrados = productos.filter(p => p.categoria === categoria);
+                renderizarProductos(filtrados);
+            }
+        }
+
+        // Función para agregar al carrito
+        function agregarCarrito(nombre, precio) {
+            alert(`✅ "${nombre}" ha sido agregado al carrito.\nPrecio: $${precio}`);
+        }
+
+        // Función para toggle favorito
+        function toggleFavorito(btn) {
+            btn.classList.toggle('favorito');
+            if (btn.classList.contains('favorito')) {
+                btn.innerHTML = '<i class="fas fa-heart"></i>';
+            } else {
+                btn.innerHTML = '<i class="far fa-heart"></i>';
+            }
+        }
+
+        // Renderizar productos al cargar la página
+        renderizarProductos();
+    </script>
+</body>
+</html>

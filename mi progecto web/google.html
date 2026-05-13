@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Pixel Store | Tienda Online</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Estilos específicos para la tienda Google Pixel */
+        .google-container {
+            max-width: 1400px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .google-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .google-header h1 {
+            font-size: 3em;
+            color: var(--color-primario);
+            margin-bottom: 10px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #4285f4, #34a853);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .google-header p {
+            font-size: 1.2em;
+            color: var(--color-texto-claro);
+            margin-bottom: 30px;
+        }
+
+        /* Filtros de categorías */
+        .filtros {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .filtro-btn {
+            padding: 12px 30px;
+            border: 2px solid #4285f4;
+            background: white;
+            color: #4285f4;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transicion);
+            font-size: 0.95em;
+        }
+
+        .filtro-btn:hover,
+        .filtro-btn.activo {
+            background: #4285f4;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(66, 133, 244, 0.3);
+        }
+
+        /* Grid de productos */
+        .productos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 35px;
+            margin-bottom: 60px;
+        }
+
+        .producto-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: var(--transicion);
+            position: relative;
+            border: 1px solid var(--color-borde);
+        }
+
+        .producto-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(66, 133, 244, 0.25);
+            border-color: #4285f4;
+        }
+
+        .producto-imagen {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            background: linear-gradient(135deg, #f0f9ff, #f8fafc);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .producto-card:hover .producto-imagen {
+            transform: scale(1.05);
+        }
+
+        .badge-descuento {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, #ea4335, #fbbc04);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.85em;
+            z-index: 10;
+        }
+
+        .producto-info {
+            padding: 20px;
+        }
+
+        .producto-categoria {
+            color: #4285f4;
+            font-size: 0.85em;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .producto-nombre {
+            font-size: 1.2em;
+            color: var(--color-primario);
+            margin-bottom: 10px;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .producto-descripcion {
+            color: var(--color-texto-claro);
+            font-size: 0.9em;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .producto-specs {
+            background: #f8fafc;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.85em;
+            color: var(--color-texto-claro);
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .producto-precios {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .precio-actual {
+            font-size: 1.8em;
+            color: var(--color-primario);
+            font-weight: 900;
+        }
+
+        .precio-original {
+            color: var(--color-texto-claro);
+            text-decoration: line-through;
+            font-size: 1em;
+        }
+
+        .producto-rating {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .stars {
+            color: #fbbf24;
+            font-size: 0.9em;
+        }
+
+        .rating-text {
+            color: var(--color-texto-claro);
+            font-size: 0.85em;
+        }
+
+        .producto-botones {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-carrito {
+            flex: 1;
+            padding: 12px;
+            background: #4285f4;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transicion);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 0.95em;
+        }
+
+        .btn-carrito:hover {
+            background: #3367d6;
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(66, 133, 244, 0.4);
+        }
+
+        .btn-favorito {
+            padding: 12px 15px;
+            background: #f0f9ff;
+            color: #4285f4;
+            border: 2px solid #4285f4;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transicion);
+            font-size: 1.1em;
+        }
+
+        .btn-favorito:hover {
+            background: #4285f4;
+            color: white;
+        }
+
+        .btn-favorito.favorito {
+            background: #ea4335;
+            color: white;
+            border-color: #ea4335;
+        }
+
+        /* Sección de Ofertas Especiales */
+        .ofertas-banner {
+            background: linear-gradient(135deg, #4285f4 0%, #34a853 100%);
+            border-radius: 20px;
+            padding: 50px;
+            margin-bottom: 60px;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ofertas-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: rgba(251, 188, 4, 0.1);
+            border-radius: 50%;
+        }
+
+        .ofertas-banner h2 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .ofertas-banner p {
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .ofertas-banner .btn-carrito {
+            background: white;
+            color: #4285f4;
+            margin: 20px auto;
+            width: fit-content;
+        }
+
+        .ofertas-banner .btn-carrito:hover {
+            background: #fbbc04;
+            color: #0f172a;
+        }
+
+        /* Footer */
+        .tienda-footer {
+            background: var(--color-primario);
+            color: white;
+            padding: 40px;
+            border-radius: 16px;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .tienda-footer p {
+            margin-bottom: 15px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .google-header h1 {
+                font-size: 2em;
+            }
+
+            .productos-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 20px;
+            }
+
+            .ofertas-banner {
+                padding: 30px;
+            }
+
+            .ofertas-banner h2 {
+                font-size: 1.8em;
+            }
+
+            .filtros {
+                gap: 10px;
+            }
+
+            .filtro-btn {
+                padding: 10px 20px;
+                font-size: 0.85em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar con Links de Navegación -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html" style="display: flex; align-items: center; gap: 15px; text-decoration: none;">
+                    <img src="imagenes/Imagen de WhatsApp 2025-11-20 a las 21.09.58_3331a9e5.jpg" alt="DIAMANTE CELL Logo" class="logo-img">
+                    <span class="logo-text">DIAMANTE CELL</span>
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">
+                        <span class="nav-text">Inicio</span>
+                        <span class="nav-line"></span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="Paginas/marcas.html" class="nav-link">
+                        <span class="nav-text">Marcas</span>
+                        <span class="nav-line"></span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="Paginas/samsung.html" class="nav-link">
+                        <span class="nav-text">Samsung</span>
+                        <span class="nav-line"></span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="google.html" class="nav-link active">
+                        <span class="nav-text">Google Pixel</span>
+                        <span class="nav-line"></span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="IPHONE.HTML" class="nav-link">
+                        <span class="nav-text">iPhone</span>
+                        <span class="nav-line"></span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="musica/contacto.html" class="nav-link">
+                        <span class="nav-text">Contacto</span>
+                        <span class="nav-line"></span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <div class="google-container">
+        <!-- Header -->
+        <div class="google-header">
+            <h1>📱 Google Pixel Store</h1>
+            <p>Inteligencia Artificial y Cámara de Excelencia en cada dispositivo</p>
+        </div>
+
+        <!-- Filtros -->
+        <div class="filtros">
+            <button class="filtro-btn activo" onclick="filtrarProductos('todos')">Todos los Productos</button>
+            <button class="filtro-btn" onclick="filtrarProductos('smartphones')">Smartphones</button>
+            <button class="filtro-btn" onclick="filtrarProductos('tablets')">Tablets</button>
+            <button class="filtro-btn" onclick="filtrarProductos('accesorios')">Accesorios</button>
+            <button class="filtro-btn" onclick="filtrarProductos('ofertas')">⚡ Ofertas</button>
+        </div>
+
+        <!-- Banner de Ofertas -->
+        <div class="ofertas-banner">
+            <h2>🎉 OFERTAS ESPECIALES GOOGLE</h2>
+            <p>Hasta 35% de descuento en Pixel 8 Pro y accesorios</p>
+            <button class="btn-carrito">
+                <i class="fas fa-fire"></i> Ver Ofertas
+            </button>
+        </div>
+
+        <!-- Grid de Productos -->
+        <div class="productos-grid" id="productosGrid">
+            <!-- Los productos se generarán con JavaScript -->
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="tienda-footer">
+        <p><strong>📦 Envío Gratis</strong> en pedidos mayores a $500</p>
+        <p><strong>💳 Pago Seguro</strong> con todas las tarjetas de crédito</p>
+        <p><strong>🔄 Garantía</strong> de cambio dentro de 30 días</p>
+        <p style="margin-top: 30px; font-size: 0.9em; opacity: 0.8;">© 2026 Google Pixel Store. Todos los derechos reservados.</p>
+    </div>
+
+    <script>
+        // Base de datos de productos
+        const productos = [
+            {
+                id: 1,
+                nombre: 'Google Pixel 8 Pro',
+                categoria: 'smartphones',
+                precio: 999,
+                precioOriginal: 1299,
+                imagen: 'imagenes/google 8.jpg',
+                specs: '6.7" OLED | 256GB | Google Tensor G3',
+                rating: 5,
+                reviews: 456,
+                descuento: 23
+            },
+            {
+                id: 2,
+                nombre: 'google Pixel 8',
+                categoria: 'smartphones',
+                precio: 799,
+                precioOriginal: 999,
+                imagen: 'imagenes/google pixel 3.jpg',
+                specs: '6.2" OLED | 128GB | Google Tensor G3',
+                rating: 4.8,
+                reviews: 328,
+                descuento: 20
+            },
+            {
+                id: 3,
+                nombre: 'Google Pixel 7a',
+                categoria: 'smartphones',
+                precio: 499,
+                precioOriginal: 649,
+                imagen: 'imagenes/google 7a.jpg',
+                specs: '6.1" OLED | 128GB | Google Tensor',
+                rating: 4.6,
+                reviews: 212,
+                descuento: 23
+            },
+            {
+                id: 4,
+                nombre: 'Google Pixel Fold',
+                categoria: 'smartphones',
+                precio: 1799,
+                precioOriginal: 1999,
+                imagen: 'imagenes/google flop.jpg',
+                specs: '7.6" Pantalla plegable | 256GB | Tensor G3',
+                rating: 4.7,
+                reviews: 156,
+                descuento: 10
+            },
+            {
+                id: 5,
+                nombre: 'Google Pixel Tablet',
+                categoria: 'tablets',
+                precio: 599,
+                precioOriginal: 799,
+                imagen: 'imagenes/google tablet.jpg',
+                specs: '11" OLED | 128GB | Google Tensor',
+                rating: 4.5,
+                reviews: 178,
+                descuento: 25
+            },
+            {
+                id: 6,
+                nombre: 'Google Pixel Buds Pro',
+                categoria: 'accesorios',
+                precio: 199,
+                precioOriginal: 299,
+                imagen: 'imagenes/google pro 2.jpg',
+                specs: 'ANC | 8 horas batería | Spatial Audio',
+                rating: 4.6,
+                reviews: 340,
+                descuento: 33
+            },
+            {
+                id: 7,
+                nombre: 'Google Pixel Watch 2',
+                categoria: 'accesorios',
+                precio: 349,
+                precioOriginal: 449,
+                imagen: 'imagenes/watch.jpg',
+                specs: '1.2" AMOLED | Wear OS 4 | GPS',
+                rating: 4.5,
+                reviews: 267,
+                descuento: 22
+            },
+            {
+                id: 8,
+                nombre: 'Google Pixel 6a',
+                categoria: 'ofertas',
+                precio: 399,
+                precioOriginal: 549,
+                imagen: 'imagenes/a6.jpg',
+                specs: '6.1" OLED | 128GB | Google Tensor',
+                rating: 4.4,
+                reviews: 189,
+                descuento: 27
+            },
+            {
+                id: 9,
+                nombre: 'Google Pixel Stand',
+                categoria: 'accesorios',
+                precio: 79,
+                precioOriginal: 129,
+                imagen: 'imagenes/stand.jpg',
+                specs: 'Carga inalámbrica | Cooler integrado',
+                rating: 4.3,
+                reviews: 95,
+                descuento: 39
+            },
+            {
+                id: 10,
+                nombre: 'Google Pixel Case',
+                categoria: 'accesorios',
+                precio: 49,
+                precioOriginal: 79,
+                imagen: 'imagenes/case.jpg',
+                specs: 'Protección premium | Diseño oficial',
+                rating: 4.6,
+                reviews: 234,
+                descuento: 38
+            },
+            {
+                id: 11,
+                nombre: 'Google Pixel 8 Pro Max',
+                categoria: 'ofertas',
+                precio: 1099,
+                precioOriginal: 1399,
+                imagen: 'imagenes/google pro max.jpg',
+                specs: '6.7" QHD+ | 512GB | Tensor G3',
+                rating: 4.9,
+                reviews: 389,
+                descuento: 21
+            },
+            {
+                id: 12,
+                nombre: 'Google Nest Audio',
+                categoria: 'ofertas',
+                precio: 99,
+                precioOriginal: 199,
+                imagen: 'imagenes/nest audio.jpg',
+                specs: 'Altavoz inteligente | Google Assistant',
+                rating: 4.4,
+                reviews: 412,
+                descuento: 50
+            }
+        ];
+
+        // Función para renderizar productos
+        function renderizarProductos(productosAMostrar = productos) {
+            const grid = document.getElementById('productosGrid');
+            grid.innerHTML = '';
+
+            productosAMostrar.forEach(producto => {
+                const card = document.createElement('div');
+                card.className = 'producto-card';
+                card.innerHTML = `
+                    <div style="position: relative;">
+                        <img src="${producto.imagen}" alt="${producto.nombre}" class="producto-imagen">
+                        ${producto.descuento ? `<span class="badge-descuento">-${producto.descuento}%</span>` : ''}
+                    </div>
+                    <div class="producto-info">
+                        <div class="producto-categoria">${producto.categoria}</div>
+                        <h3 class="producto-nombre">${producto.nombre}</h3>
+                        <p class="producto-descripcion">${producto.specs}</p>
+                        
+                        <div class="producto-rating">
+                            <span class="stars">${'⭐'.repeat(Math.floor(producto.rating))}</span>
+                            <span class="rating-text">${producto.rating} (${producto.reviews})</span>
+                        </div>
+
+                        <div class="producto-precios">
+                            <span class="precio-actual">$${producto.precio}</span>
+                            ${producto.precioOriginal ? `<span class="precio-original">$${producto.precioOriginal}</span>` : ''}
+                        </div>
+
+                        <div class="producto-botones">
+                            <button class="btn-carrito" onclick="agregarCarrito('${producto.nombre}', ${producto.precio})">
+                                <i class="fas fa-shopping-cart"></i> Comprar
+                            </button>
+                            <button class="btn-favorito" onclick="toggleFavorito(this)">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Función para filtrar productos
+        function filtrarProductos(categoria) {
+            // Actualizar botones activos
+            document.querySelectorAll('.filtro-btn').forEach(btn => {
+                btn.classList.remove('activo');
+            });
+            event.target.classList.add('activo');
+
+            // Filtrar y renderizar
+            if (categoria === 'todos') {
+                renderizarProductos(productos);
+            } else {
+                const filtrados = productos.filter(p => p.categoria === categoria);
+                renderizarProductos(filtrados);
+            }
+        }
+
+        // Función para agregar al carrito
+        function agregarCarrito(nombre, precio) {
+            alert(`✅ "${nombre}" ha sido agregado al carrito.\nPrecio: $${precio}`);
+        }
+
+        // Función para toggle favorito
+        function toggleFavorito(btn) {
+            btn.classList.toggle('favorito');
+            if (btn.classList.contains('favorito')) {
+                btn.innerHTML = '<i class="fas fa-heart"></i>';
+            } else {
+                btn.innerHTML = '<i class="far fa-heart"></i>';
+            }
+        }
+
+        // Renderizar productos al cargar la página
+        renderizarProductos();
+    </script>
+</body>
+</html>
